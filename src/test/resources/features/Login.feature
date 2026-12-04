@@ -9,3 +9,7 @@ Feature: Login en ACME Bank
     When Ingreso el usuario "usuarioX" y la contrasena "claveX"
     And Hago clic en el boton de login
     Then Se muestra el mensaje "Credenciales inválidas"
+
+  Scenario: Escenario 3 - Campos vacios
+    When Hago clic en el boton de login
+    Then Se muestra el mensaje "Todos los campos son obligatorios"
