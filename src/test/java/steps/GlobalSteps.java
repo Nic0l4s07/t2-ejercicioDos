@@ -1,5 +1,6 @@
 package steps;
 
+import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -24,5 +25,17 @@ public class GlobalSteps {
         String url = Paths.get("src/test/resources/login_acmebank.html")
                 .toAbsolutePath().toUri().toString();
         driver.get(url);
+    }
+
+    @After
+    public void teardown() {
+        // Pausa breve para visualizar el resultado antes de cerrar
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException interruptedException) {
+            Thread.currentThread().interrupt();
+        }
+        // C. Cerrar la sesion
+        driver.quit();
     }
 }
